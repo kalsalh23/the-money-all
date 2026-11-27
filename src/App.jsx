@@ -1,0 +1,62 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from './contexts/AuthContext'
+import { AdminProvider, useAdmin } from './contexts/AdminContext'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Home from './pages/Home'
+import Invest from './pages/Invest'
+import Earnings from './pages/Earnings'
+import Profile from './pages/Profile'
+import Deposit from './pages/Deposit'
+import Withdraw from './pages/Withdraw'
+import Admin from './pages/Admin'
+import Policy from './pages/Policy'
+import BottomNav from './components/BottomNav'
+
+function Protected({ children }) {
+  const { user, loading } = useAuth()
+  if (loading) return <div className="center">Loading...</div>
+  if (!user) return <Navigate to="/login" />
+  return children
+}
+
+function AdminProtected({ children }) {
+  const { user, loading: authLoading } = useAuth()
+  const { isAdmin, loading: adminLoading } = useAdmin()
+  if (authLoading || adminLoading) return <div className="center">Loading...</div>
+  if (!user) return <Navigate to="/login" />
+  if (!isAdmin) return <Navigate to="/" />
+  return children
+}
+
+function Layout({ children }) {
+  return (
+    <>
+      {children}
+      <BottomNav />
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AdminProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/" element={<Protected><Layout><Home /></Layout></Protected>} />
+            <Route path="/invest" element={<Protected><Layout><Invest /></Layout></Protected>} />
+            <Route path="/earnings" element={<Protected><Layout><Earnings /></Layout></Protected>} />
+            <Route path="/profile" element={<Protected><Layout><Profile /></Layout></Protected>} />
+            <Route path="/deposit" element={<Protected><Deposit /></Protected>} />
+            <Route path="/withdraw" element={<Protected><Withdraw /></Protected>} />
+            <Route path="/admin" element={<AdminProtected><Admin /></AdminProtected>} />
+            <Route path="/policy/:slug" element={<Protected><Policy /></Protected>} />
+          </Routes>
+        </BrowserRouter>
+      </AdminProvider>
+    </AuthProvider>
+  )
+}
