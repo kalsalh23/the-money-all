@@ -24,17 +24,17 @@ export default function Header() {
     <header className="header">
       <div className="header-content">
         {/* أقصى اليسار: قائمة + إشعارات */}
-        <div className="header-left flex items-center gap-2">
+        <div className="header-left">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="header-btn p-2.5 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition"
+            className="header-btn"
             aria-label="القائمة"
           >
             {menuOpen ? <XIcon size={20} /> : <Menu size={20} />}
           </button>
           <button
             onClick={() => setNotificationsOpen(!notificationsOpen)}
-            className="relative header-btn p-2.5 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition"
+            className="header-btn relative"
             aria-label="الإشعارات"
           >
             <Bell size={20} />
@@ -44,14 +44,11 @@ export default function Header() {
           </button>
         </div>
 
-        {/* أقصى اليمين: شعار + اسم التطبيق */}
-        <div className="header-right flex items-center gap-2 ml-auto">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
-            <span className="text-xs font-bold">M</span>
-          </div>
-          <span className="brand-text font-bold text-lg tracking-tight">
-            Cloud Mining
-          </span>
+        {/* أقصى اليمين: شعار + اسم الموقع + اسم التطبيق */}
+        <div className="header-right">
+          <div className="logo-badge">M</div>
+          <span className="site-name">Monus</span>
+          <span className="brand-text">Cloud Mining</span>
         </div>
       </div>
 
