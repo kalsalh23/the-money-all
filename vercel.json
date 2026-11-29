@@ -1,7 +1,8 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "true",
   "outputDirectory": "dist",
   "framework": "vite",
+  "installCommand": "true",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ],

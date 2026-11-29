@@ -297,3 +297,91 @@ a:hover { color: var(--accent2-hover); text-decoration: underline; }
   .card { padding: 12px; border-radius: 12px; }
   .btn { padding: 10px 16px; font-size: 13px; }
 }
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+  max-width: 100%;
+  padding: 0 12px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  width: 100%;
+}
+
+.header-left {
+  position: relative;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 2;
+}
+
+.brand-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.header-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-right {
+  order: 3;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  animation: slideDown 0.15s ease;
+}
+
+.mobile-nav-item {
+  cursor: pointer;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Notifications Panel */
+.notifications-panel {
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* RTL adjustments */
+[dir="rtl"] .mobile-menu {
+  right: 0;
+  left: auto;
+}
+
+[dir="rtl"] .notifications-panel {
+  right: 0;
+  left: auto;
+}
+
+@media (min-width: 768px) {
+  .header-content {
+    padding: 0 24px;
+  }
+}
