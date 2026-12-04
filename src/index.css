@@ -156,6 +156,15 @@ a:hover { color: var(--accent2-hover); text-decoration: underline; }
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
 }
 
+@media (max-width: 767px) {
+  .bottom-nav { display: none; }
+}
+
+[dir="rtl"] .bottom-nav {
+  right: 0;
+  left: auto;
+}
+
 .bottom-nav a {
   color: var(--text-secondary);
   text-decoration: none;
@@ -602,6 +611,11 @@ a:hover { color: var(--accent2-hover); text-decoration: underline; }
   overflow: hidden;
   animation: fadeIn 0.15s ease;
 }
+
+[dir="rtl"] .language-menu {
+  right: auto;
+  left: 0;
+}
 .language-item {
   display: flex;
   align-items: center;
@@ -615,6 +629,10 @@ a:hover { color: var(--accent2-hover); text-decoration: underline; }
   font-size: 13px;
   text-align: start;
   transition: background 0.15s, color 0.15s;
+}
+
+[dir="rtl"] .language-item {
+  text-align: end;
 }
 .language-item:hover {
   background: rgba(37,99,235,0.08);
