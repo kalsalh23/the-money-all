@@ -48,16 +48,16 @@ export default function App() {
         <LanguageProvider>
           <BrowserRouter>
             <Routes>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
+              <Route path="/login" element={<Layout><Login /></Layout>} />
+              <Route path="/register" element={<Layout><Register /></Layout>} />
               <Route path="/" element={<Protected><Layout><Home /></Layout></Protected>} />
               <Route path="/invest" element={<Protected><Layout><Invest /></Layout></Protected>} />
               <Route path="/earnings" element={<Protected><Layout><Earnings /></Layout></Protected>} />
               <Route path="/profile" element={<Protected><Layout><Profile /></Layout></Protected>} />
-              <Route path="/deposit" element={<Protected><Deposit /></Protected>} />
-              <Route path="/withdraw" element={<Protected><Withdraw /></Protected>} />
-              <Route path="/admin" element={<AdminProtected><Admin /></AdminProtected>} />
-              <Route path="/policy/:slug" element={<Protected><Policy /></Protected>} />
+              <Route path="/deposit" element={<Protected><Layout><Deposit /></Layout></Protected>} />
+              <Route path="/withdraw" element={<Protected><Layout><Withdraw /></Layout></Protected>} />
+              <Route path="/admin" element={<AdminProtected><Layout><Admin /></Layout></AdminProtected>} />
+              <Route path="/policy/:slug" element={<Protected><Layout><Policy /></Layout></Protected>} />
             </Routes>
           </BrowserRouter>
         </LanguageProvider>
