@@ -38,12 +38,12 @@ export default function Withdraw() {
   const amt = Number(amount) || 0
   const fee = amt * 0.05
   const net = amt - fee
-  const canSubmit = amt >= 10 && amt <= balance && address.trim().length > 0 && !submitting
+  const canSubmit = amt >= 10 && amt <= balance * 0.8 && address.trim().length > 0 && !submitting
 
   const submit = async (e) => {
     e.preventDefault()
     if (amt < 10) { setMsg({ type: 'error', text: 'Minimum withdrawal is $10' }); return }
-    if (amt > balance) { setMsg({ type: 'error', text: 'Insufficient balance' }); return }
+    if (amt > balance * 0.8) { setMsg({ type: 'error', text: 'Insufficient balance' }); return }
     if (!address.trim()) { setMsg({ type: 'error', text: 'Enter destination address' }); return }
 
     setSubmitting(true)
@@ -51,7 +51,7 @@ export default function Withdraw() {
 
     try {
       const { data: prof } = await supabase.from('profiles').select('balance').eq('id', user.id).single()
-      if (prof.balance < amt) { setMsg({ type: 'error', text: 'Insufficient balance' }); return }
+      if (prof.balance < amt * 0.8) { setMsg({ type: 'error', text: 'Insufficient balance' }); return }
 
       await supabase.from('withdrawals').insert({
         user_id: user.id,
@@ -63,7 +63,7 @@ export default function Withdraw() {
         status: 'pending'
       })
 
-      await supabase.from('profiles').update({ balance: prof.balance - amt }).eq('id', user.id)
+      await supabase.from('profiles').update({ balance: prof.balance - amt * 0.8 }).eq('id', user.id)
       await refreshProfile()
 
       setMsg({ type: 'success', text: 'Withdrawal request submitted' })
@@ -117,7 +117,7 @@ export default function Withdraw() {
             onChange={e => setAmount(e.target.value)}
             required
           />
-          <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>Min: $10 • Max: ${balance.toFixed(2)}</p>
+          <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>Min: $10 • Max: ${Math.round(balance * 0.8).toFixed(2)}</p>
         </div>
 
         <div className="form-group">

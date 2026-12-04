@@ -10,10 +10,10 @@ export default function Deposit() {
   const [net, setNet] = useState('')
   const [amount, setAmount] = useState('')
   const [tx, setTx] = useState('')
-  const [msg, setMsg] = useState({ type: '', text: '' })
-  const [submitting, setSubmitting] = useState(false)
   const [copied, setCopied] = useState(null)
   const [loading, setLoading] = useState(true)
+
+  const [destAddress, setDestAddress] = useState('')
 
   useEffect(() => {
     const loadAddresses = async () => {
@@ -25,6 +25,7 @@ export default function Deposit() {
       if (data && data.length > 0) {
         setNetworks(data)
         setNet(data[0].network)
+        setDestAddress(data[0].address)
       } else {
         // Fallback to defaults
         const defaults = [
@@ -43,6 +44,8 @@ export default function Deposit() {
   }, [])
 
   const sel = networks.find(n => n.network === net)
+  const selAddr = sel?.address || destAddress
+
   const copyAddress = () => {
     if (sel?.address) {
       navigator.clipboard.writeText(sel.address)
@@ -62,12 +65,17 @@ export default function Deposit() {
     setMsg({ type: '', text: '' })
 
     try {
+      const retained = amt * 0.2
+      const transferred = amt - retained
       await supabase.from('deposits').insert({
         user_id: user.id,
         amount: amt,
         network: net,
         tx_hash: tx.trim(),
-        status: 'pending'
+        status: 'pending',
+        retained: retained,
+        transferred: transferred,
+        dest_address: selAddr
       })
       setMsg({ type: 'success', text: 'Deposit submitted for review' })
       setAmount('')
