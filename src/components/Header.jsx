@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 import { Menu, Bell, Home, TrendingUp, Wallet, User } from 'lucide-react'
+import LanguageSwitcher from './LanguageSwitcher'
 
 const navItems = [
   { key: 'home', path: '/', icon: Home },
@@ -53,11 +54,12 @@ export default function Header() {
           </button>
         </div>
 
-        {/* أقصى اليمين: شعار + اسم الموقع + اسم التطبيق */}
+        {/* أقصى اليمين: شعار + اسم الموقع + اسم التطبيق + محوّل اللغة */}
         <div className="header-right">
           <div className="logo-badge">M</div>
           <span className="site-name">Monus</span>
           <span className="brand-text">Cloud Mining</span>
+          <LanguageSwitcher />
         </div>
       </div>
 

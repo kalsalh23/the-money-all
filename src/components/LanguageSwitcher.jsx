@@ -1,15 +1,16 @@
+import { useState } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
-import { Globe, Menu, X, ChevronDown } from 'lucide-react'
+import { Globe, ChevronDown } from 'lucide-react'
 
 export default function LanguageSwitcher() {
   const { lang, setLang, t, languages } = useLanguage()
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="relative">
+    <div className="language-switcher relative">
       <button
         onClick={() => setOpen(!open)}
-        className="language-toggle flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition"
+        className="language-toggle"
         aria-label={t('language')}
       >
         <Globe size={16} />
@@ -18,7 +19,7 @@ export default function LanguageSwitcher() {
       </button>
 
       {open && (
-        <div className="language-menu absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50">
+        <div className="language-menu absolute right-0 mt-2 w-40">
           {languages.map((l) => (
             <button
               key={l.code}
@@ -26,13 +27,9 @@ export default function LanguageSwitcher() {
                 setLang(l.code)
                 setOpen(false)
               }}
-              className={`w-full flex items-center gap-2 px-4 py-2 text-sm transition ${
-                lang === l.code
-                  ? 'bg-blue-50 text-blue-600 font-semibold'
-                  : 'text-gray-700 hover:bg-gray-50'
-              }`}
+              className={`language-item ${lang === l.code ? 'active' : ''}`}
             >
-              {lang === l.code && <span>✓</span>}
+              {lang === l.code && <span className="check">✓</span>}
               <span>{l.name}</span>
             </button>
           ))}
