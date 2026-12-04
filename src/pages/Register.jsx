@@ -23,7 +23,13 @@ export default function Register() {
       const { data, error } = await supabase.auth.signUp({ email, password })
       if (error) throw error
       if (data.user) {
-        await supabase.from('profiles').insert({ id: data.user.id, email, balance: 0, role: 'user' })
+        await supabase.from('profiles').insert({
+          id: data.user.id,
+          email,
+          balance: 0,
+          role: 'user',
+          created_at: new Date().toISOString()
+        })
       }
       setMsg({ type: 'success', text: 'Account created! Check your email to confirm.' })
     } catch (err) {
@@ -113,7 +119,7 @@ export default function Register() {
             <Shield size={16} style={{ color: '#22c55e', marginTop: 2, flexShrink: 0 }} />
             <div>
               <div style={{ fontWeight: 600, marginBottom: 4 }}>Secure Registration</div>
-              <div style={{ color: '#94a3b8' }}>Email verification required • Your data is encrypted • No spam ever</div>
+              <div style={{ color: '#94a3b8' }}>Your account is ready • Your data is encrypted • No spam ever</div>
             </div>
           </div>
         </div>

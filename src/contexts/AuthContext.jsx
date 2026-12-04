@@ -9,19 +9,16 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null)
-      setLoading(false)
-    })
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+    const sub = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null)
     })
     return () => sub.subscription.unsubscribe()
   }, [])
 
   useEffect(() => {
-    if (!user) { setProfile(null); return }
-    supabase.from('profiles').select('*').eq('id', user.id).single().then(({ data }) => setProfile(data))
+    if (user) {
+      supabase.from('profiles').select('*').eq('id', user.id).single().then(({ data }) => setProfile(data))
+    }
   }, [user])
 
   const signOut = () => supabase.auth.signOut()
@@ -31,7 +28,7 @@ export function AuthProvider({ children }) {
       if (!user) return
       const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
       setProfile(data)
-    } }}>
+    }}>
       {children}
     </AuthContext.Provider>
   )
