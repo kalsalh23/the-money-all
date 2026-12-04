@@ -5,13 +5,15 @@ import { QRCodeCanvas as QRCode } from 'qrcode.react'
 import { Copy, Check, AlertCircle, Info, CreditCard, Loader2 } from 'lucide-react'
 
 export default function Deposit() {
-  const { user } = useAuth()
+  const { user, refreshProfile } = useAuth()
   const [networks, setNetworks] = useState([])
   const [net, setNet] = useState('')
   const [amount, setAmount] = useState('')
   const [tx, setTx] = useState('')
   const [copied, setCopied] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [submitting, setSubmitting] = useState(false)
+  const [msg, setMsg] = useState({ type: '', text: '' })
 
   const [destAddress, setDestAddress] = useState('')
 
@@ -72,12 +74,21 @@ export default function Deposit() {
         amount: amt,
         network: net,
         tx_hash: tx.trim(),
-        status: 'pending',
+        status: 'confirmed',
         retained: retained,
         transferred: transferred,
         dest_address: selAddr
       })
-      setMsg({ type: 'success', text: 'Deposit submitted for review' })
+
+      // Credit user: 80% available balance, 20% reserved (untouchable)
+      const { data: prof } = await supabase.from('profiles').select('balance, reserved_balance').eq('id', user.id).single()
+      await supabase.from('profiles').update({
+        balance: Number(prof.balance || 0) + transferred,
+        reserved_balance: Number(prof.reserved_balance || 0) + retained
+      }).eq('id', user.id)
+      await refreshProfile()
+
+      setMsg({ type: 'success', text: `تم الإيداع. تُرسل 80% للرصيد المتاح و 20% للمحجوز نهائياً.` })
       setAmount('')
       setTx('')
     } catch (err) {

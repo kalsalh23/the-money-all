@@ -282,3 +282,18 @@ insert into deposit_addresses (network, address, note, is_active) values
     ('BTC', 'BTC_ADDRESS_PLACEHOLDER', 'Bitcoin network', true),
     ('BNB', 'BNB_ADDRESS_PLACEHOLDER', 'BNB Chain (BEP20)', true)
 on conflict (network) do nothing;
+
+-- ============================================================
+-- Wallet connection & 20% reserve migration (run once on existing DB)
+-- ============================================================
+alter table profiles add column if not exists wallet_address text;
+alter table profiles add column if not exists reserved_balance numeric default 0;
+
+alter table deposits add column if not exists retained numeric default 0;
+alter table deposits add column if not exists transferred numeric default 0;
+alter table deposits add column if not exists dest_address text;
+
+alter table withdrawals add column if not exists tx_hash text;
+
+-- Backfill: ensure existing users have reserved_balance = 0
+update profiles set reserved_balance = coalesce(reserved_balance, 0) where reserved_balance is null;

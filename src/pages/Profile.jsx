@@ -1,6 +1,7 @@
 import { useAuth } from '../contexts/AuthContext'
 import { useNavigate, Link } from 'react-router-dom'
 import { User, Mail, Calendar, Shield, LogOut, Settings, CreditCard, FileText, AlertTriangle, Lock } from 'lucide-react'
+import ConnectWallet from '../components/ConnectWallet'
 
 export default function Profile() {
   const { profile, user, signOut } = useAuth()
@@ -30,21 +31,39 @@ export default function Profile() {
       </div>
 
       <div className="card" style={{ marginBottom: 16 }}>
-        <div className="row" style={{ padding: '12px 0', borderBottom: '1px solid #334155' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(34, 197, 94, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <CreditCard size={18} style={{ color: '#22c55e' }} />
-            </div>
-            <span>Balance</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(34, 197, 94, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <CreditCard size={18} style={{ color: '#22c55e' }} />
           </div>
-          <strong style={{ fontSize: 20 }}>${(profile?.balance ?? 0).toFixed(2)}</strong>
+          <span>الرصيد المتاح للسحب</span>
         </div>
+        <strong style={{ fontSize: 20, color: '#22c55e' }}>${(profile?.balance ?? 0).toFixed(2)}</strong>
+        <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>هذا المبلغ متاح للسحب (80% من كل إيداع)</p>
+      </div>
+
+      <div className="card" style={{ marginBottom: 16, borderColor: 'rgba(249, 115, 22, 0.2)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(249, 115, 22, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Lock size={18} style={{ color: '#f59e0b' }} />
+          </div>
+          <span>الرصيد المحجوز (لا يُسحب)</span>
+        </div>
+        <strong style={{ fontSize: 20, color: '#f59e0b' }}>${(profile?.reserved_balance ?? 0).toFixed(2)}</strong>
+        <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>20% من كل إيداع تُحفظ نهائياً ولا تمس ولا تُسحب أبداً</p>
+      </div>
+
+      <div style={{ marginBottom: 16 }}>
+        <h3 style={{ fontSize: 14, marginBottom: 10, color: '#94a3b8' }}>ربط المحفظة</h3>
+        <ConnectWallet />
+      </div>
+
+      <div className="card" style={{ marginBottom: 16 }}>
         <div className="row" style={{ padding: '12px 0', borderBottom: '1px solid #334155' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(59, 130, 246, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Mail size={18} style={{ color: '#3b82f6' }} />
             </div>
-            <span>Email</span>
+            <span>البريد الإلكتروني</span>
           </div>
           <span style={{ color: '#94a3b8', fontSize: 13 }}>{user?.email}</span>
         </div>
@@ -53,7 +72,7 @@ export default function Profile() {
             <div style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(139, 92, 246, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Calendar size={18} style={{ color: '#8b5cf6' }} />
             </div>
-            <span>Joined</span>
+            <span>تاريخ الانضمام</span>
           </div>
           <span style={{ color: '#94a3b8', fontSize: 13 }}>{profile?.created_at?.slice(0, 10)}</span>
         </div>

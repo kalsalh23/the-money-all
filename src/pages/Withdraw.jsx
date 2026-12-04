@@ -38,20 +38,21 @@ export default function Withdraw() {
   const amt = Number(amount) || 0
   const fee = amt * 0.05
   const net = amt - fee
-  const canSubmit = amt >= 10 && amt <= balance * 0.8 && address.trim().length > 0 && !submitting
+  const availableBalance = balance
+  const canSubmit = amt >= 10 && amt <= availableBalance && address.trim().length > 0 && !submitting
 
   const submit = async (e) => {
     e.preventDefault()
-    if (amt < 10) { setMsg({ type: 'error', text: 'Minimum withdrawal is $10' }); return }
-    if (amt > balance * 0.8) { setMsg({ type: 'error', text: 'Insufficient balance' }); return }
-    if (!address.trim()) { setMsg({ type: 'error', text: 'Enter destination address' }); return }
+    if (amt < 10) { setMsg({ type: 'error', text: 'الحد الأدنى للسحب 10 دولارات' }); return }
+    if (amt > availableBalance) { setMsg({ type: 'error', text: 'الرصيد المتاح غير كافٍ' }); return }
+    if (!address.trim()) { setMsg({ type: 'error', text: 'أدخل عنوان الوجهة' }); return }
 
     setSubmitting(true)
     setMsg({ type: '', text: '' })
 
     try {
-      const { data: prof } = await supabase.from('profiles').select('balance').eq('id', user.id).single()
-      if (prof.balance < amt * 0.8) { setMsg({ type: 'error', text: 'Insufficient balance' }); return }
+      const { data: prof } = await supabase.from('profiles').select('balance, reserved_balance').eq('id', user.id).single()
+      if (prof.balance < amt) { setMsg({ type: 'error', text: 'الرصيد المتاح غير كافٍ' }); return }
 
       await supabase.from('withdrawals').insert({
         user_id: user.id,
@@ -63,7 +64,7 @@ export default function Withdraw() {
         status: 'pending'
       })
 
-      await supabase.from('profiles').update({ balance: prof.balance - amt * 0.8 }).eq('id', user.id)
+      await supabase.from('profiles').update({ balance: prof.balance - amt }).eq('id', user.id)
       await refreshProfile()
 
       setMsg({ type: 'success', text: 'Withdrawal request submitted' })
@@ -117,7 +118,7 @@ export default function Withdraw() {
             onChange={e => setAmount(e.target.value)}
             required
           />
-          <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>Min: $10 • Max: ${Math.round(balance * 0.8).toFixed(2)}</p>
+          <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>الحد الأدنى: 10$ • الحد الأقصى: ${Math.round(availableBalance).toFixed(2)}$</p>
         </div>
 
         <div className="form-group">
@@ -158,10 +159,10 @@ export default function Withdraw() {
             <div style={{ fontSize: 13, lineHeight: 1.6 }}>
               <div style={{ fontWeight: 600, marginBottom: 4 }}>Withdrawal Policy</div>
               <ul style={{ marginLeft: 16, fontSize: 12, color: '#94a3b8' }}>
-                <li style={{ marginBottom: 4 }}>5% fee applies to all withdrawals</li>
-                <li style={{ marginBottom: 4 }}>Minimum withdrawal: $10</li>
-                <li style={{ marginBottom: 4 }}>Processing time: 1-24 hours after approval</li>
-                <li>Requests are reviewed manually for security</li>
+                <li style={{ marginBottom: 4 }}>رسم سحب 5% يُطبق على كل طلب</li>
+                <li style={{ marginBottom: 4 }}>الحد الأدنى للسحب: 10 دولارات</li>
+                <li style={{ marginBottom: 4 }}>20% من كل إيداع تُحفظ نهائياً ولا تُسحب</li>
+                <li>يتم السحب فقط من الرصيد المتاح (80% من الإيداعات)</li>
               </ul>
             </div>
           </div>
